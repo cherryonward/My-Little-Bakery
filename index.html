@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4eb">
+  <title>My Little Bakery｜我的法式烘焙小店</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./src/game.js"></script>
+</head>
+<body>
+  <main class="workroom" aria-label="烘焙游戏">
+    <div id="viewport" class="viewport" tabindex="0" aria-label="第一人称面包店。使用 WASD 在店内走动，拖动鼠标环视，点击物体交互。">
+      <div class="scene-surround" aria-hidden="true"></div>
+      <div class="scene-space">
+        <div id="photo-stage" class="photo-stage">
+          <div id="reticle" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <header class="scene-top">
+        <a class="brand" href="./" aria-label="My Little Bakery 首页">
+          <span class="brand-mark" data-icon="wheat" aria-hidden="true"></span>
+          <h1 class="brand-text">My Little Bakery<span>我的法式烘焙小店</span></h1>
+        </a>
+        <div class="utilities">
+          <button id="sound" type="button" class="utility" aria-pressed="false"><span data-icon="mute" aria-hidden="true"></span><span id="sound-label">音效关闭</span></button>
+          <button id="help" type="button" class="utility"><span data-icon="help" aria-hidden="true"></span><span>操作指南</span></button>
+        </div>
+      </header>
+
+      <div class="scene-status">
+        <nav class="progress" aria-label="烘焙流程">
+          <div class="progress-title"><span data-icon="book"></span><span>烘焙流程</span></div>
+          <ol id="progress-steps"></ol>
+        </nav>
+        <div id="timer" class="timer" hidden>
+          <div><span data-icon="flame"></span><b id="timer-stage">预热完成</b><span id="timer-count">00:00</span></div>
+          <div class="timer-track"><i id="timer-progress"></i></div>
+        </div>
+      </div>
+
+      <aside class="side" aria-label="烘焙配方与材料进度" hidden>
+        <div id="panel"></div>
+      </aside>
+
+      <div id="completion-message" class="completion-message" role="status" hidden></div>
+
+      <div class="scene-dock">
+        <div class="location">
+          <span class="location-label"><i aria-hidden="true"></i><span id="location-name">前厅 · 店门口</span></span>
+          <span id="batch-name" hidden></span>
+        </div>
+        <div class="scene-prompt">
+          <span id="scene-description"></span>
+          <span id="toast" class="toast" role="status" hidden></span>
+          <button id="scene-next" class="primary" type="button" hidden><span class="travel-text"></span><span data-icon="arrow"></span></button>
+        </div>
+        <div class="scene-tools">
+          <button id="scene-back" class="scene-icon" type="button" title="后退" aria-label="后退" hidden><span data-icon="arrow"></span></button>
+          <button id="look" class="utility" type="button"><span data-icon="focus" aria-hidden="true"></span><span>锁定视角</span></button>
+          <button id="fullscreen" class="scene-icon" type="button" title="全屏" aria-label="全屏"><span data-icon="expand"></span></button>
+        </div>
+      </div>
+      <div id="scene-error" class="scene-error" hidden>店铺画面载入失败。请刷新页面重试。</div>
+    </div>
+  </main>
+
+  <dialog id="recipe-dialog" aria-labelledby="recipe-title"><div id="recipe-content"></div></dialog>
+  <dialog id="menu-dialog" aria-labelledby="menu-title"><div id="menu-content"></div></dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-body help-body">
+      <button class="close-dialog" data-close="help-dialog" aria-label="关闭"><span data-icon="close"></span></button>
+      <p class="eyebrow"><span></span> DANS L’ATELIER</p>
+      <h2 id="help-title">工坊操作指南</h2>
+      <dl class="help-list">
+        <div><dt>走动</dt><dd>按住 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向键，松开即停。绕过展示柜右侧，从拱门进后厨，再走到左侧材料架和中间的操作台。</dd></div>
+        <div><dt>环视</dt><dd>按住鼠标拖动画面，或选择「锁定视角」后移动鼠标。</dd></div>
+        <div><dt>交互</dt><dd>点击面包、食材和工具。在锁定视角时，对准物体后点击或按 <kbd>E</kbd></dd></div>
+        <div><dt>退出</dt><dd><kbd>Esc</kbd> 关闭弹窗或退出视角锁定</dd></div>
+      </dl>
+    </div>
+  </dialog>
+</body>
+</html>

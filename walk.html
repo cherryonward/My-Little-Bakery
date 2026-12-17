@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4eb">
+  <title>My Little Bakery｜我的法式烘焙小店</title>
+  <link rel="stylesheet" href="./style-walk.css">
+  <script type="module" src="./src/game-walk.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="./" aria-label="My Little Bakery 首页">
+        <span class="brand-mark" data-icon="wheat"></span>
+        <span class="brand-text">My Little Bakery<span>我的法式烘焙小店</span></span>
+      </a>
+      <div class="utilities">
+        <button id="sound" class="utility" aria-pressed="false"><span data-icon="mute"></span><span id="sound-label">音效关闭</span></button>
+        <button id="help" class="utility"><span data-icon="help"></span><span>操作指南</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="heading" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span></span> L’ATELIER DE BOULANGERIE</p>
+        <h1 id="page-title">今天，烤点什么？</h1>
+        <p id="page-intro">挑一款喜欢的面包，从第一勺面粉开始。</p>
+      </div>
+      <div class="location"><i></i><span id="location-name">前厅 · 店门口</span></div>
+    </section>
+
+    <section class="workroom" aria-label="烘焙游戏">
+      <div class="scene-card">
+        <div id="viewport" class="viewport" tabindex="0" aria-label="第一人称面包店。使用 WASD 在店内走动，拖动鼠标环视，点击物体交互。">
+          <div class="scene-top">
+            <button id="enter-look" class="enter-look"><span data-icon="focus"></span>开始探索</button>
+            <button id="fullscreen" class="scene-icon" title="全屏" aria-label="全屏"><span data-icon="expand"></span></button>
+          </div>
+          <div id="world-labels" class="world-labels"></div>
+          <div id="reticle" aria-hidden="true"></div>
+          <div id="aim-hint" class="aim-hint" hidden></div>
+          <div id="scene-caption" class="scene-caption">
+            <span class="scene-caption-title">La Boulangerie</span>
+            <span id="scene-description">走进店里，看看今天的面包。</span>
+          </div>
+          <div id="timer" class="timer" hidden>
+            <div><span data-icon="flame"></span><b id="timer-stage">预热完成</b><span id="timer-count">00:00</span></div>
+            <div class="timer-track"><i id="timer-progress"></i></div>
+          </div>
+          <div id="scene-error" class="scene-error" hidden>店铺画面载入失败。请使用支持 WebGL 2 的浏览器并启用图形加速。</div>
+        </div>
+        <div class="controls" aria-label="快捷操作">
+          <span class="control-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>移动</span></span>
+          <span class="control-group"><span data-icon="mouse"></span><span>鼠标环视</span></span>
+          <span class="control-group"><span data-icon="pointer"></span><span>点击交互</span></span>
+          <button id="look" class="look-button"><span data-icon="focus"></span><span>鼠标环视</span></button>
+        </div>
+      </div>
+
+      <aside class="side" aria-label="烘焙配方与操作">
+        <div id="panel"></div>
+      </aside>
+    </section>
+
+    <nav class="progress" aria-label="烘焙流程">
+      <div class="progress-title"><span data-icon="book"></span><span>烘焙流程</span></div>
+      <ol id="progress-steps"></ol>
+    </nav>
+
+    <footer class="footer"><span>My Little Bakery</span><span>Bonne journée et bon appétit !</span></footer>
+  </main>
+
+  <dialog id="recipe-dialog" aria-labelledby="recipe-title"><div id="recipe-content"></div></dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-body help-body">
+      <button class="close-dialog" data-close="help-dialog" aria-label="关闭"><span data-icon="close"></span></button>
+      <p class="eyebrow"><span></span> DANS L’ATELIER</p>
+      <h2 id="help-title">工坊操作指南</h2>
+      <dl class="help-list">
+        <div><dt>走动</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向键，自由走动。展示柜右侧是通往后厨的拱门</dd></div>
+        <div><dt>环视</dt><dd>点击「开始探索」后移动鼠标环视。也可以按住画面拖动</dd></div>
+        <div><dt>交互</dt><dd>点击面包、食材和工具。鼠标环视时，对准物体后点击或按 <kbd>E</kbd></dd></div>
+        <div><dt>退出</dt><dd><kbd>Esc</kbd> 关闭弹窗或退出视角锁定</dd></div>
+      </dl>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
